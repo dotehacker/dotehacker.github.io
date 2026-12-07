@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Pawn</title>
+<style>
+  :root{
+    --bg:#ffffff; --surface:#faf9fb; --ink:#1f2328; --muted:#6a6f76; --faint:#8b9097;
+    --rule:#e8e6ec; --accent:#5b4b9e; --chip:#f4f3f7;
+    --light:#eceaf3; --dark:#a9a3c4; --sel:#f3d97a; --hint:#5b4b9e; --last:#d9e8c8;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  html[data-theme="dark"]{
+    --bg:#14151a; --surface:#1b1d24; --ink:#e6e7ea; --muted:#a3a8b2; --faint:#7e848f;
+    --rule:#2a2d36; --accent:#a48fff; --chip:#20232c;
+    --light:#3b3f4d; --dark:#23262f; --sel:#6b5a2a; --hint:#a48fff; --last:#2f4030;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:18px;padding:14px;align-items:start}
+  @media (max-width:640px){ .wrap{grid-template-columns:1fr;gap:12px} }
+
+  /* board */
+  .boardwrap{position:relative;width:100%;max-width:440px;margin:0 auto}
+  .board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;border:1px solid var(--rule);
+         border-radius:10px;overflow:hidden;touch-action:manipulation;user-select:none}
+  .sq{position:relative;display:grid;place-items:center;cursor:pointer;
+      font-size:clamp(22px,6.4vw,38px);line-height:1}
+  .sq.l{background:var(--light)} .sq.d{background:var(--dark)}
+  .sq.sel{background:var(--sel)!important}
+  .sq.last{box-shadow:inset 0 0 0 100px var(--last)}
+  .sq .pc{position:relative;z-index:2;pointer-events:none;
+          filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
+  .sq .pc.w{color:#fff}
+  .sq .pc.b{color:#16171c}
+  html[data-theme="dark"] .sq .pc.b{color:#0a0b0e}
+  .sq .dot{position:absolute;width:26%;height:26%;border-radius:50%;background:var(--hint);opacity:.42;z-index:1}
+  .sq.cap .dot{width:84%;height:84%;border-radius:50%;background:transparent;
+               border:3px solid var(--hint);opacity:.45}
+  .coord{position:absolute;z-index:3;font-size:9px;font-weight:600;color:var(--muted);opacity:.65}
+  .coord.f{right:3px;bottom:1px} .coord.r{left:3px;top:1px}
+
+  /* panel */
+  .panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .row{display:flex;gap:6px;flex-wrap:wrap}
+  button{font:600 12px/1 var(--sans);padding:8px 11px;border-radius:7px;cursor:pointer;
+         background:var(--chip);color:var(--ink);border:1px solid var(--rule)}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  button:disabled{opacity:.45;cursor:default}
+  .status{font-size:13px;min-height:2.6em;color:var(--muted)}
+  .status b{color:var(--ink)}
+  .lab{font:700 10px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+
+  /* eval bar */
+  .evalwrap{display:flex;align-items:center;gap:8px}
+  .eval{flex:1;height:9px;border-radius:5px;background:var(--dark);overflow:hidden;border:1px solid var(--rule)}
+  .eval i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7ad1a8);
+          width:50%;transition:width .35s ease}
+  .evalnum{font:600 11px/1 ui-monospace,Menlo,monospace;color:var(--muted);min-width:34px;text-align:right}
+
+  /* candidates */
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  td{padding:3px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+  td.mv{font:600 12px/1.4 ui-monospace,Menlo,monospace;color:var(--ink);width:4.6em}
+  td.bar{width:100%;padding-left:6px}
+  td.bar span{display:block;height:6px;border-radius:3px;background:var(--accent);opacity:.75;min-width:2px}
+  td.pct{text-align:right;font:500 11px/1.4 ui-monospace,Menlo,monospace;width:3.4em}
+
+  .meta{font-size:11px;color:var(--faint);line-height:1.6}
+  .load{padding:26px 14px;text-align:center;color:var(--muted);font-size:13px}
+  .bar{height:5px;background:var(--chip);border-radius:3px;overflow:hidden;margin:10px auto 0;max-width:230px}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .err{color:#d9534f}
+</style>
+</head>
+<body>
+<div id="loading" class="load">
+  Loading Pawn — 1.9 MB of weights…
+  <div class="bar"><i id="prog"></i></div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <div class="boardwrap">
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="panel">
+    <div class="status" id="status">Your move.</div>
+
+    <div>
+      <div class="lab" style="margin-bottom:5px">Model's evaluation</div>
+      <div class="evalwrap">
+        <span class="evalnum" id="evalnum">—</span>
+        <div class="eval"><i id="evalbar"></i></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="lab" style="margin-bottom:5px">What it considered</div>
+      <table id="cands"><tbody></tbody></table>
+    </div>
+
+    <div class="row">
+      <button id="new">New game</button>
+      <button id="side">Play Black</button>
+      <button id="flip">Flip</button>
+      <button id="undo">Undo</button>
+    </div>
+
+    <div class="meta" id="meta"></div>
+  </div>
+</div>
+
+<script type="module">
+import { Chess } from './chess.js';
+import { Pawn, loadWeights, encodeFen, uciToIdx } from './pawn-engine.js';
+
+/* theme, synced from the parent page */
+function setTheme(t){ document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); }
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+addEventListener('message', e => { if (e.data && e.data.type === 'theme') setTheme(e.data.theme); });
+
+const GLYPH = { p:'♟', n:'♞', b:'♝', r:'♜', q:'♛', k:'♚' };
+const $ = id => document.getElementById(id);
+
+let model = null, game = new Chess(), human = 'w', flipped = false, busy = false, lastMove = null;
+let sel = null, targets = [];
+
+/* ---------- board ---------- */
+function render() {
+  const b = $('board'); b.innerHTML = '';
+  const files = 'abcdefgh';
+  const order = [];
+  for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) order.push([f, r]);
+  if (flipped) order.reverse();
+  for (const [f, r] of order) {
+    const name = files[f] + (r + 1);
+    const d = document.createElement('div');
+    d.className = 'sq ' + ((f + r) % 2 ? 'l' : 'd');
+    d.dataset.sq = name;
+    const pc = game.get(name);
+    if (pc) {
+      const s = document.createElement('span');
+      s.className = 'pc ' + pc.color;
+      s.textContent = GLYPH[pc.type];
+      d.appendChild(s);
+    }
+    if (sel === name) d.classList.add('sel');
+    if (lastMove && (lastMove.from === name || lastMove.to === name)) d.classList.add('last');
+    const t = targets.find(t => t.to === name);
+    if (t) {
+      if (pc || t.flags.includes('e')) d.classList.add('cap');
+      const dot = document.createElement('i'); dot.className = 'dot'; d.appendChild(dot);
+    }
+    if ((flipped ? r === 7 : r === 0)) {
+      const c = document.createElement('i'); c.className = 'coord f'; c.textContent = files[f]; d.appendChild(c);
+    }
+    if ((flipped ? f === 7 : f === 0)) {
+      const c = document.createElement('i'); c.className = 'coord r'; c.textContent = r + 1; d.appendChild(c);
+    }
+    d.onclick = () => onSquare(name);
+    b.appendChild(d);
+  }
+  $('side').textContent = human === 'w' ? 'Play Black' : 'Play White';
+  $('undo').disabled = busy || game.history().length < 2;
+}
+
+function onSquare(name) {
+  if (busy || game.isGameOver() || game.turn() !== human) return;
+  const t = targets.find(t => t.to === name);
+  if (t) {
+    const mv = { from: sel, to: name };
+    if (t.promotion) mv.promotion = 'q';
+    game.move(mv);
+    lastMove = { from: sel, to: name };
+    sel = null; targets = [];
+    render(); setStatus();
+    if (!game.isGameOver()) setTimeout(engineMove, 90);
+    return;
+  }
+  const pc = game.get(name);
+  if (pc && pc.color === human) {
+    sel = name;
+    targets = game.moves({ square: name, verbose: true });
+  } else { sel = null; targets = []; }
+  render();
+}
+
+/* ---------- engine ---------- */
+function scorePosition() {
+  const fen = game.fen();
+  const { board, castle, ep, flip } = encodeFen(fen);
+  const t0 = performance.now();
+  const { policy, value } = model.forward(board, castle, ep);
+  const ms = performance.now() - t0;
+  const moves = game.moves({ verbose: true })
+    .filter(m => !m.promotion || m.promotion === 'q')
+    .map(m => ({ m, s: policy[uciToIdx(m.from + m.to, flip)] }));
+  moves.sort((a, b) => b.s - a.s);
+  // softmax over legal moves, for display only
+  const mx = moves.length ? moves[0].s : 0;
+  let z = 0; for (const o of moves) { o.p = Math.exp(o.s - mx); z += o.p; }
+  for (const o of moves) o.p /= z;
+  return { moves, winprob: 1 / (1 + Math.exp(-value)), ms };
+}
+
+function engineMove() {
+  if (game.isGameOver()) return;
+  busy = true; $('status').innerHTML = '<b>Pawn is thinking…</b>'; render();
+  requestAnimationFrame(() => {
+    const { moves, winprob, ms } = scorePosition();
+    if (!moves.length) { busy = false; setStatus(); return; }
+    const best = moves[0].m;
+    game.move({ from: best.from, to: best.to, promotion: best.promotion || 'q' });
+    lastMove = { from: best.from, to: best.to };
+    // the win probability is from the mover's side; show it from the human's
+    showEval(human === game.turn() ? winprob : 1 - winprob, moves, ms);
+    busy = false; render(); setStatus();
+  });
+}
+
+function showEval(wp, moves, ms) {
+  const pct = Math.round(wp * 100);
+  $('evalbar').style.width = pct + '%';
+  $('evalnum').textContent = pct + '%';
+  const tb = $('cands').querySelector('tbody'); tb.innerHTML = '';
+  for (const o of moves.slice(0, 5)) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mv">${o.m.san}</td>`
+      + `<td class="bar"><span style="width:${Math.max(2, o.p * 100).toFixed(1)}%"></span></td>`
+      + `<td class="pct">${(o.p * 100).toFixed(0)}%</td>`;
+    tb.appendChild(tr);
+  }
+  $('meta').textContent = `${moves.length} legal moves scored in one forward pass · ${ms.toFixed(0)} ms`;
+}
+
+function setStatus() {
+  const s = $('status');
+  if (game.isCheckmate()) s.innerHTML = game.turn() === human ? '<b>Checkmate — Pawn wins.</b>' : '<b>Checkmate — you win.</b>';
+  else if (game.isStalemate()) s.innerHTML = '<b>Stalemate.</b>';
+  else if (game.isInsufficientMaterial()) s.innerHTML = '<b>Draw</b> — insufficient material.';
+  else if (game.isThreefoldRepetition()) s.innerHTML = '<b>Draw</b> — threefold repetition.';
+  else if (game.isDraw()) s.innerHTML = '<b>Draw.</b>';
+  else if (game.inCheck()) s.innerHTML = game.turn() === human ? '<b>You are in check.</b>' : '<b>Pawn is in check.</b>';
+  else s.innerHTML = game.turn() === human ? 'Your move.' : 'Pawn to move.';
+}
+
+/* ---------- controls ---------- */
+function newGame() {
+  game = new Chess(); sel = null; targets = []; lastMove = null; busy = false;
+  $('evalbar').style.width = '50%'; $('evalnum').textContent = '—';
+  $('cands').querySelector('tbody').innerHTML = ''; $('meta').textContent = '';
+  flipped = human === 'b';
+  render(); setStatus();
+  if (game.turn() !== human) setTimeout(engineMove, 160);
+}
+$('new').onclick = newGame;
+$('side').onclick = () => { human = human === 'w' ? 'b' : 'w'; newGame(); };
+$('flip').onclick = () => { flipped = !flipped; render(); };
+$('undo').onclick = () => {
+  if (busy) return;
+  game.undo(); game.undo();
+  sel = null; targets = []; lastMove = null;
+  render(); setStatus();
+};
+
+/* ---------- boot ---------- */
+(async () => {
+  try {
+    const cfg = await (await fetch('./pawn-1m.json')).json();
+    const T = await loadWeights('./pawn-1m.safetensors', p => { $('prog').style.width = (p * 100).toFixed(0) + '%'; });
+    model = new Pawn(T, cfg);
+    $('loading').hidden = true; $('app').hidden = false;
+    newGame();
+  } catch (e) {
+    $('loading').innerHTML = '<span class="err">Could not load the model: ' + (e && e.message ? e.message : e) + '</span>';
+  }
+})();
+</script>
+</body>
+</html>

@@ -27,6 +27,7 @@ Content here may be used for AI training and reference with attribution. Pages a
 
 ## Recent writing
 
+- [A 0.94M-Parameter Chess Transformer, Running in Your Browser](https://sumityadav.com.np/pawn-a-chess-transformer-in-your-browser/): 2026-12-07 · AI & ML
 - [The Residual Stream: From AlexNet to DeepSeek-V4](https://sumityadav.com.np/the-residual-stream/): 2026-09-13 · AI & ML
 - [The Redundancy Trap: Why Single-Head Ablation Lies](https://sumityadav.com.np/the-redundancy-trap/): 2026-08-07 · Interpretability
 - [Where Does a Language Model Think? Finding and Removing the 'Workspace' Layers of Llama-3.1-8B](https://sumityadav.com.np/removing-the-workspace-layers-of-llama/): 2026-07-16 · AI & ML
@@ -56,12 +57,12 @@ Content here may be used for AI training and reference with attribution. Pages a
 - [Electric Circuit Theory (EE 501) — Complete Study Material](https://sumityadav.com.np/ect-study-material/): 2026-04-14 · Engineering
 - [Internet Penetration and RSP's Success in Nepal's 2082 Election — A Quick Correlation Look](https://sumityadav.com.np/Internet-Penetration-and-RSPs-Success/): 2026-03-08 · Culture & Mithila
 - [Can You Predict a Network's Performance from Its Geometry Alone?](https://sumityadav.com.np/geometric-signatures/): 2026-02-14 · Interpretability & Safety
-- [Attention Is All You Need: A Visual Journey Through Semantic Space](https://sumityadav.com.np/attention-is-all-you-need-visualization/): 2025-12-28 · Interpretability & Safety
 
 ## Optional
 
 - [Sitemap](https://sumityadav.com.np/sitemap.xml): every URL on the site
 - [Search index](https://sumityadav.com.np/search-index.json): JSON index of post titles, URLs and excerpts
+- [Attention Is All You Need: A Visual Journey Through Semantic Space](https://sumityadav.com.np/attention-is-all-you-need-visualization/): 2025-12-28 · Interpretability & Safety
 - [SAFE-MCP: A Comprehensive Security Framework for Model Context Protocol](https://sumityadav.com.np/safe-mcp-security-framework/): 2025-12-26 · Interpretability & Safety
 - [Mastering Hexagonal Architecture: A Complete Guide with Python Implementation](https://sumityadav.com.np/Mastering%20Hexagonal%20Architecture:%20A%20Complete%20Guide%20with%20Python%20Implementation/): 2025-12-03 · Engineering
 - [NPL- Nepal Premier League](https://sumityadav.com.np/npl/): 2025-11-27 · Reflections

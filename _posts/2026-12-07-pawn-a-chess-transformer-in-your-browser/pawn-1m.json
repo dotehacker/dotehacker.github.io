@@ -1,0 +1,1 @@
+{"dim": 96, "layers": 8, "heads": 4, "mlp_mult": 2.0, "gab": true, "gab_pool": 4, "gab_hidden": 32, "gab_templates": 16, "policy_dim": 32, "value_dim": 8}
