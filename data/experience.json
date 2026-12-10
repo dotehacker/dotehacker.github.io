@@ -3,7 +3,7 @@
     "role": "AI Researcher — AI Security & Agentic Systems",
     "org": "Astha.ai",
     "url": "https://astha.ai",
-    "period": "2025–present",
+    "period": "2025–2026",
     "note": "Four security scanners: SAFE-MCP (78+ MITRE ATT&CK-mapped techniques), an LLM-powered code scanner, safe-k8s for Kubernetes compliance, and cloud agents for AWS/GCP/Google Workspace — with a running thread of making LLM verdicts reproducible."
   },
   {
