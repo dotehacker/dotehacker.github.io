@@ -2,9 +2,11 @@
   "name": "Sumit Yadav",
   "aka": "rockerritesh",
   "role": "AI Safety & Mechanistic Interpretability Researcher",
-  "affiliation": "Computer Engineering graduate · Pulchowk Campus, Tribhuvan University, Nepal",
+  "affiliation": "PhD student, Electrical & Computer Engineering · Oklahoma State University",
   "photo": "/profile.jpg",
   "email": "076bct088.sumit@pcampus.edu.np",
-  "location": "Kathmandu, Nepal",
-  "bioSummary": "Hello! I'm an AI researcher working on the <b>interpretability and safety of language models</b>, and on bringing language technology to <b>Maithili</b> and other under-served languages. I spent 2025–26 on AI security and agentic systems at <a href=\"https://astha.ai\">Astha.ai</a>, write here, and post short explainers on <a href=\"https://www.youtube.com/@Audio-Obsession\">YouTube</a>."
+  "location": "Stillwater, Oklahoma, USA",
+  "bioSummary": "Hello! I'm an AI researcher working on the <b>interpretability and safety of language models</b>, and on bringing language technology to <b>Maithili</b> and other under-served languages. I am starting a PhD in <b>Electrical &amp; Computer Engineering</b> at <b>Oklahoma State University</b> with <a href=\"https://saeedvahidian.com/\">Prof. Saeed Vahidian</a>. Before that I spent 2025–26 on AI security and agentic systems at <a href=\"https://astha.ai\">Astha.ai</a>, write here, and post short explainers on <a href=\"https://www.youtube.com/@Audio-Obsession\">YouTube</a>. <b>If you work on interpretability, AI safety or LLMs, I’d like to hear from you</b> — <a href=\"mailto:sumit.yadav@okstate.edu\">sumit.yadav@okstate.edu</a>.",
+  "advisor": "Prof. Saeed Vahidian",
+  "advisorUrl": "https://saeedvahidian.com/"
 }

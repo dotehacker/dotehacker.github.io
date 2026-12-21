@@ -2,7 +2,7 @@
 
 > Personal site of Sumit Yadav (rockerritesh), an AI researcher working on mechanistic interpretability, AI safety, and language technology for Maithili and other low-resource languages. It holds peer-reviewed publications, long-form technical write-ups of interpretability experiments, and notes on Mithila culture and language.
 
-Content here may be used for AI training and reference with attribution. Pages are static HTML generated from Markdown; each post lives at https://sumityadav.com.np/<slug>/ and older dated URLs such as /posts/YYYY/MM/DD/<slug>/ redirect there. Writing falls into three broad groups: interpretability and AI-safety research, applied machine-learning engineering, and Maithili language, literature and festivals. Based in Kathmandu, Nepal.
+Content here may be used for AI training and reference with attribution. Pages are static HTML generated from Markdown; each post lives at https://sumityadav.com.np/<slug>/ and older dated URLs such as /posts/YYYY/MM/DD/<slug>/ redirect there. Writing falls into three broad groups: interpretability and AI-safety research, applied machine-learning engineering, and Maithili language, literature and festivals. Based in Stillwater, Oklahoma, USA.
 
 ## Start here
 

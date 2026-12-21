@@ -193,7 +193,7 @@ class JekyllLikeBuilder {
     const li = xs.map(x => `<li>
       <span class="it-head">${this.esc(x.role)}</span>, ${x.url ? `<a href="${this.esc(x.url)}">${this.esc(x.org)}</a>` : this.esc(x.org)}
       <span class="it-meta">· ${this.esc(x.period)}</span>
-      ${x.note ? `<div class="it-note">${this.esc(x.note)}</div>` : ''}
+      ${x.note || x.advisor ? `<div class="it-note">${x.advisor ? `Advised by ${x.advisorUrl ? `<a href="${this.esc(x.advisorUrl)}">${this.esc(x.advisor)}</a>` : this.esc(x.advisor)}. ` : ''}${this.esc(x.note || '')}</div>` : ''}
     </li>`).join('');
     return `<section class="section"><h2>Experience</h2><ul class="itemlist">${li}</ul></section>`;
   }
@@ -261,7 +261,7 @@ class JekyllLikeBuilder {
         <h1>${this.esc(p.name)}</h1>
         ${p.aka ? `<p class="aka">aka ${this.esc(p.aka)}</p>` : ''}
         ${p.role ? `<p class="role">${this.esc(p.role)}</p>` : ''}
-        ${p.affiliation ? `<p class="affil">${this.esc(p.affiliation)}</p>` : ''}
+        ${p.affiliation ? `<p class="affil">${this.esc(p.affiliation)}${p.advisor ? ` · advised by ${p.advisorUrl ? `<a href="${this.esc(p.advisorUrl)}">${this.esc(p.advisor)}</a>` : this.esc(p.advisor)}` : ''}</p>` : ''}
         ${p.bioSummary ? `<p class="bio">${p.bioSummary}</p>` : ''}
         <div class="social">${this.renderSocial()}</div>
       </div>
