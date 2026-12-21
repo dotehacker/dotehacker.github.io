@@ -6,7 +6,7 @@
   "photo": "/profile.jpg",
   "email": "sumit.yadav@okstate.edu",
   "location": "Stillwater, Oklahoma, USA",
-  "bioSummary": "Hello! I'm an AI researcher working on the <b>interpretability and safety of language models</b>, and on bringing language technology to <b>Maithili</b> and other under-served languages. Before the PhD I spent 2025–26 on AI security and agentic systems at <a href=\"https://astha.ai\">Astha.ai</a>. I write here and post short explainers on <a href=\"https://www.youtube.com/@Math-Obsession1\">YouTube</a>. <b>I'm open to collaboration</b> — if you work on interpretability, AI safety or LLMs, I'd like to hear from you: <a href=\"mailto:sumit.yadav@okstate.edu\">sumit.yadav@okstate.edu</a>.",
+  "bioSummary": "<p>I work on <b>mechanistic interpretability and AI safety</b>: how safety-aligned language models fail quietly, and how the structure of their internal representations can be measured and steered. Recent work is at <b>ACL 2026 (Main)</b> and the <b>NeurIPS 2026 workshop on interpretability for discovery</b>. I also build language technology for <b>Maithili</b> — roughly 50 million speakers and almost no tools — where <b>maiBERT</b> was the first BERT.</p><p class=\"cta\"><b>I am actively looking for collaborators.</b> If you work on interpretability, representation steering, evaluation, or NLP for low-resource languages, I would like to hear from you — including if the idea is early or you are stuck and want to think it through with someone. Write to me at <a href=\"mailto:sumit.yadav@okstate.edu\">sumit.yadav@okstate.edu</a>.</p>",
   "advisor": "Prof. Saeed Vahidian",
   "advisorUrl": "https://saeedvahidian.com/"
 }

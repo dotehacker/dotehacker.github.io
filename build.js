@@ -262,7 +262,7 @@ class JekyllLikeBuilder {
         ${p.aka ? `<p class="aka">aka ${this.esc(p.aka)}</p>` : ''}
         ${p.role ? `<p class="role">${this.esc(p.role)}</p>` : ''}
         ${p.affiliation ? `<p class="affil">${this.esc(p.affiliation)}${p.advisor ? ` · advised by ${p.advisorUrl ? `<a href="${this.esc(p.advisorUrl)}">${this.esc(p.advisor)}</a>` : this.esc(p.advisor)}` : ''}</p>` : ''}
-        ${p.bioSummary ? `<p class="bio">${p.bioSummary}</p>` : ''}
+        ${p.bioSummary ? `<div class="bio">${p.bioSummary}</div>` : ''}
         <div class="social">${this.renderSocial()}</div>
       </div>
     </header>`;

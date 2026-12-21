@@ -155,6 +155,9 @@ a:hover { text-decoration: underline; }
 .intro .affil { color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
 .intro .bio { margin: 14px 0 0; font-size: 1rem; color: var(--ink); max-width: 680px; }
 .intro .bio a { font-weight: 600; }
+.intro .bio p { margin: 0 0 .75em; }
+.intro .bio p:last-child { margin-bottom: 0; }
+.intro .bio .cta { color: var(--ink); }
 
 .social { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; align-items: center; }
 .social a {

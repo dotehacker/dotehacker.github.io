@@ -350,6 +350,18 @@ a:hover {
   font-weight: 600;
 }
 
+.intro .bio p {
+  margin: 0 0 0.75em;
+}
+
+.intro .bio p:last-child {
+  margin-bottom: 0;
+}
+
+.intro .bio .cta {
+  color: var(--ink);
+}
+
 .social {
   display: flex;
   flex-wrap: wrap;
